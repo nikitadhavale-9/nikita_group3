@@ -48,3 +48,16 @@ The skills are [agent-harness](https://github.com/luca-bettermann/agent-harness)
 ## License
 
 MIT, see [LICENSE](LICENSE). The skills carry Matt Pocock's MIT license in each folder they are built from.
+
+## Green routes dashboard (Eindhoven)
+
+Screening tool for choosing where to connect parks, public green and destinations into greener walking routes that also support biodiversity. Not measured footfall, confirmed access, costs or proven ecological benefit. Scope and tickets: `.scratch/green-routes/spec.md`.
+
+Needs [uv](https://docs.astral.sh/uv/), which installs Python 3.12 itself.
+
+```powershell
+uv sync
+uv run streamlit run src/green_routes/app.py
+uv run pytest
+uv run ruff check
+```

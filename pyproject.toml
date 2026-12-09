@@ -3,7 +3,12 @@ name = "green-routes"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "geopandas>=1.2.1",
     "pandas>=3.1.2",
+    "pyogrio>=0.13.0",
+    "pyproj>=3.8.0",
+    "requests>=2.34.2",
+    "shapely>=2.2.0",
     "streamlit>=1.68.0",
 ]
 

@@ -61,3 +61,10 @@ uv run streamlit run src/green_routes/app.py
 uv run pytest
 uv run ruff check
 ```
+
+Rebuild the data (raw files are gitignored, processed outputs are committed):
+
+```powershell
+uv run python -m green_routes.fetch
+uv run python -m green_routes.analysis
+```

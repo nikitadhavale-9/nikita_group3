@@ -5,6 +5,7 @@ import pandas as pd
 import pydeck as pdk
 import streamlit as st
 
+from green_routes import street_view
 from green_routes.register import FIELDS, LAYERS, footfall_verdict
 
 PROCESSED = Path(__file__).resolve().parents[2] / "data" / "processed"
@@ -56,7 +57,21 @@ def reasons(row: pd.Series) -> str:
     return "; ".join(bits)
 
 
-tab_pilot, tab_register = st.tabs(["Pilot comparison", "Data register"])
+tab_pilot, tab_street, tab_register = st.tabs(
+    ["1. Choose neighbourhood", "2. Street level", "Data register"]
+)
+
+with tab_street:
+    areas_done = street_view.processed_areas()
+    if not areas_done:
+        st.warning("Run `uv run python -m green_routes.street Hemelrijken` first.")
+    else:
+        area_pick = st.selectbox(
+            "Neighbourhood (street-level analysis exists for these)",
+            areas_done,
+            format_func=lambda a: a.replace("-", " ").title(),
+        )
+        street_view.render(area_pick)
 
 with tab_pilot:
     if not (PROCESSED / "shortlist_comparison.csv").exists():

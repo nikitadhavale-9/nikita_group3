@@ -1,0 +1,16 @@
+{
+  "within_300m": 0,
+  "within_500m": 359,
+  "sensitivity": {
+    "min_green_1500m2": {
+      "within_300m": 3223,
+      "within_500m": 4100,
+      "green_patches": 34
+    }
+  },
+  "total_residents": 4100,
+  "method": "CBS 2025 population spread over residential OSM buildings by floor area (estimate)",
+  "green_patches": 6,
+  "min_green_m2": 5000,
+  "need_score_neighbourhood": 0.733
+}

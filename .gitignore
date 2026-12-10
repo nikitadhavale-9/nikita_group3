@@ -25,3 +25,6 @@ Thumbs.db
 
 # Raw downloaded data (fetched by script)
 data/raw/
+
+# osmnx download cache
+cache/

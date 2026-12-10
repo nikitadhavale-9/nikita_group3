@@ -68,3 +68,9 @@ Rebuild the data (raw files are gitignored, processed outputs are committed):
 uv run python -m green_routes.fetch
 uv run python -m green_routes.analysis
 ```
+
+Street-level proof of concept for one neighbourhood (downloads OpenStreetMap data):
+
+```powershell
+uv run python -m green_routes.street Hemelrijken
+```
